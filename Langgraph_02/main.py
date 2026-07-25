@@ -43,5 +43,9 @@ graph = builder.compile()
 
 print(graph.get_graph().draw_ascii())
 
+png_data = graph.get_graph().draw_mermaid_png()
+with open("graph.png", "wb") as f:
+    f.write(png_data)
+
 result = graph.invoke({"amount_usd": 100, "total_usd": 0, "total_currency": "INR", "total_inr": 0, "total_eur": 0})
 print(result)
